@@ -1,5 +1,4 @@
 # Challenge Leverage Score
-
 ## Christopher A. Hamm
 
 A framework for deciding when to challenge ball/strike calls under MLB's Automated Ball-Strike (ABS) challenge system, introduced in 2026.
@@ -44,7 +43,7 @@ Requires Git LFS for the data files:
 
 ```bash
 git lfs install
-git clone <repo-url>
+git clone https://github.com/butterflyology/clsPaper
 ```
 
 Python dependencies:
@@ -62,29 +61,27 @@ scikit-learn
 
 ## Usage
 
-```bash
-cd code
-jupyter notebook clsPaper.ipynb
-```
-
 Run all cells. The notebook reads CSVs from `data/`, computes all figures and tables, and writes output to `output/figures/`. Bayesian simulations (figs 3, 6, 7, 8) are cached to `output/simulations/` as pickle files — they take ~10 minutes each on the first run and load instantly on subsequent runs.
 
 ## Outputs
 
-| Output | Description |
-|--------|-------------|
-| Table 3 | WE prior comparison — default (5,5) vs tuned (2,2) against Tango published values |
-| Table 4 | Umpire miss rates — top 10 most miss-prone and bottom 5 most accurate (active 2026) |
-| Fig 1 | CLS heatmap across all 12 ball-strike counts for called strikes and called balls |
-| Fig 2 | CLS by inning (1–9) and score differential (−3 to +3) |
-| Fig 3 | CLS vs miss distance — Bayesian posterior mean for 5 key game states, plus appendix with 50% CI ribbons |
-| Fig 4 | Challenge conservation cost Cₛ across innings, score differentials, and remaining challenges |
-| Fig 5 | Missed call location KDE heatmaps for the 6 most miss-prone active umpires |
-| Fig 6 | E[CLS] heatmap — miss-frequency weighted expected CLS for CB Bucknor, Edwin Jimenez, and Laz Diaz |
-| Fig 7 | E[CLS] by batter height (short / average / tall) — CB Bucknor |
-| Fig 8 | E[CLS] by batter and pitcher handedness (4 combos) — CB Bucknor |
-| Table 6 | Power analysis — statistical power by parameter and cumulative challenge count |
-| Table 7 | Minimum challenges required to reach 80% and 90% power per coefficient |
+| File | Description |
+|------|-------------|
+| `table1_tango_validation.csv` | WE replication against Tango et al. (2006) |
+| `table2_convergence_diagnostics.csv` | Posterior convergence diagnostics for a representative Bayesian CLS run |
+| `table3_prior_comparison.csv` | WE prior comparison — default (5,5) vs tuned (2,2) against Tango published values |
+| `table4_umpire_miss_rates.csv` | Umpire miss rates — top 10 most miss-prone and bottom 5 most accurate (active 2026) |
+| `fig1_cls_by_count.png` | CLS heatmap across all 12 ball-strike counts for called strikes and called balls |
+| `fig2_cls_by_inning_score.png` | CLS by inning (1–9) and score differential (−3 to +3) |
+| `fig3_miss_distance_sensitivity.png` | CLS vs miss distance — Bayesian posterior mean for 5 key game states |
+| `fig3_appendix_cls_miss_distance_ci.png` | CLS vs miss distance — appendix with 50% CI ribbons |
+| `fig4_conservation_cost.png` | Challenge conservation cost Cₛ across innings, score differentials, and remaining challenges |
+| `fig5_umpire_miss_heatmaps.png` | Missed call location KDE heatmaps for the 6 most miss-prone active umpires |
+| `fig6_cls_heatmap_bayesian.png` | E[CLS] heatmap — miss-frequency weighted expected CLS for CB Bucknor, Edwin Jimenez, and Laz Diaz |
+| `fig7_cls_height_comparison.png` | E[CLS] by batter height (short / average / tall) — CB Bucknor |
+| `fig8_cls_handedness_comparison.png` | E[CLS] by batter and pitcher handedness (4 combos) — CB Bucknor |
+
+Tables 6–7 (power analysis) are printed to stdout. All files are written to `output/figures/`. Bayesian simulation caches are written to `output/simulations/` as pickle files.
 
 ## Data
 
@@ -96,7 +93,3 @@ All data files are static and committed to the repo via Git LFS. They were gener
 - `win_expectancy_table.csv` — empirical WE lookup table keyed on full game state, with Beta-Binomial shrinkage
 - `pitch_data.csv` — called pitches with umpire tendency features (is_miss, miss_direction, height_bin, etc.)
 - `umpire_tendency_simple.csv` — Beta-Binomial shrinkage model of umpire miss rates by context
-
-**Optional:**
-- `umpire_tendency_regression.csv` — logistic regression umpire effects (adds regression_effect column to Table 2)
-- `abs_challenges.csv` — ABS challenge outcomes from the 2026 season (play-by-play endpoint)
